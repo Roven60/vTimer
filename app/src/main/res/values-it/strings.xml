@@ -1,0 +1,123 @@
+<resources>
+  <!-- string name="app_name" translatable="false">vTimer</string -->
+  <!-- string name="app_timeSample" translatable="false">88:88:88</string -->
+  <!-- string name="app_numSample" translatable="false">88</string -->
+  <string name="app_memoryReadAsk_title">Playlist musicale</string>
+  <string name="app_memoryReadAsk_text">Per utilizzarle è necessario poter accedere alla memoria</string>
+  <string name="app_memoryReadDenied_title">Funzionalità limitata</string>
+  <string name="app_memoryReadDenied_text">Senza tale permesso non posso riprodurre musica</string>
+  <string name="app_memoryRead_granted">Lettura brani concessa</string>
+  <string name="app_minLabel">Min</string>
+  <string name="app_minDescription">Minuti</string>
+  <string name="app_secLabel">Sec</string>
+  <string name="app_secDescription">Secondi</string>
+  <string name="app_duration_min_sec">Durata (min:sec)</string>
+  <string name="app_title">Titolo</string>
+  <string name="app_music">Musica</string>
+  <string name="app_sound">Suoni</string>
+  <string name="app_notification">Timer "%s" attivo</string>
+
+
+  <!-- ======== -->
+  <!--   MAIN   -->
+  <!-- ======== -->
+  <string name="main_T0Label">Attesa</string>
+  <string name="main_T1Label">Tempo base</string>
+  <string name="main_T2Label">Tempo base B</string>
+  <string name="main_L1Label">Ripetizioni</string>
+  <string name="main_L2Label">Cicli</string>
+  <string name="main_L2PauseLabel">Pausa di ciclo</string>
+  <string name="main_TToEnd">Rimanente</string>
+  <string name="main_mci">Cambio musica a fine brano</string>
+  <string name="main_mcr">Cambio musica ogni ripetizione</string>
+  <string name="main_mcl">Cambio musica ogni ciclo</string>
+  <string name="main_foundItems"> brani musicali</string>
+  <string name="main_foundItemsLongEnough">brani musicali lunghi abbastanza</string>
+  <string name="main_soundError">Errore suono: %1$s</string>
+  <string name="main_musicError">Errore musica: %1$s</string>
+  <string name="main_soundVolume">Volume del suono</string>
+  <string name="main_musicVolume">Volume della musica</string>
+  <string name="log_copied">Testo copiato negli appunti</string>
+  <string name="main_no_music_items">Playlist vuota</string>
+  <string name="main_no_suitable_music">Nessun brano applicabile</string>
+  <string name="main_startDialog_title">Avvio richiesto</string>
+  <string name="main_startDialog_message">
+    Prima di avviare la sequenza\n
+    impostare la modalità aereo\n
+    per non essere disturbati</string>
+  <string name="main_stopDialog_title">Interruzione richiesta</string>
+  <string name="main_stopDialog_message">Interrompere la sequenza corrente?</string>
+  <string name="main_sequenceEnd">Sequenza terminata</string>
+
+  <string name="main_button_play">Avvia</string>
+  <string name="main_media_error">Errore MediaPlayer\nSegnalare allo sviluppatore\n\n</string>
+
+  <string name="main_menu_chooser">Lista sequenze</string>
+  <string name="main_menu_edit">Modifica</string>
+  <string name="main_menu_about">Info su</string>
+  <string name="main_menu_settings">Impostazioni</string>
+  <string name="main_menu_show_log">Log</string>
+
+  <!-- ========== -->
+  <!--   TIMERS   -->
+  <!-- ========== -->
+  <string name="timers_activityTitle">Sequenze</string>
+  <string name="timers_sample1Name">Potenz. quadricipiti 3 fasi</string>
+  <string name="timers_sample2Name">Potenz. quadricipiti 4 fasi</string>
+  <string name="timers_sample3Name">Reiki 21 minuti</string>
+  <string name="timers_noSequence">Nessuna sequenza trovata</string>
+  <string name="timers_menu_add">Nuova sequenza</string>
+  <string name="timers_menu_playlist">Gestione playlist</string>
+  <string name="timers_ctx_edit">Modifica</string>
+  <string name="timers_ctx_duplicate">Duplica</string>
+  <string name="timers_ctx_delete">Elimina</string>
+  <string name="timers_deleteText">Eliminare la sequenza?</string>
+
+  <!-- ========= -->
+  <!--   TIMER   -->
+  <!-- ========= -->
+  <string name="timer_activityTitle">Sequenza</string>
+  <string name="timer_nameLabel">Nome:</string>
+  <string name="timer_playlist_label">Playlist:</string>
+  <string name="timer_shuffle_label">Casuale</string>
+  <string name="timer_optMode">Imp. avanzate</string>
+  <string name="timer_T0Label">Attesa</string>
+  <string name="timer_T1Label">Tempo base</string>
+  <string name="timer_T1Description">Suono di intertempo</string>
+  <string name="timer_T2Label">Tempo base B</string>
+  <string name="timer_T1Sound">Suono</string>
+  <string name="timer_L1Label">Ripetizioni</string>
+  <string name="timer_L1Sound">Suono</string>
+  <string name="timer_L1Description">Suono di ripetizione</string>
+  <string name="timer_L2Label">Cicli</string>
+  <string name="timer_L2Sound">Suono</string>
+  <string name="timer_L2Description">Suono di ciclo</string>
+  <string name="timer_L2Pause">Pausa ogni ciclo</string>
+  <string name="timer_EndSound">Suono finale</string>
+  <string name="timer_MBreak">Cambio a:</string>
+  <string name="timer_MBChange0">brano</string>
+  <string name="timer_MChange2">ripetiz.</string>
+  <string name="timer_MChange3">ciclo</string>
+  <string name="timer_Fading">Dissolvenza (secondi)</string>
+  <string name="timer_Fading_too_long">Dissolvenza deve essere minore del tempo base!</string>
+
+  <string name="timer_menu_save">Salva</string>
+  <string name="timer_noNameAlert">Nome non assegnato</string>
+  <string name="timer_duplicateAlert">Nome già presente</string>
+  <string name="timer_t1Zero">Il tempo base non può essere zero</string>
+  <string name="timer_notUpdated">Errore: sequenza non aggiornata</string>
+  <string name="timer_ask4exit_title">Hai modificato qualcosa</string>
+  <string name="timer_ask4exit_text">Uscire senza salvare?</string>
+
+  <!-- ============ -->
+  <!--   SETTINGS   -->
+  <!-- ============ -->
+  <string name="settings_activity_title">Impostazioni</string>
+
+  <!-- Preference Titles -->
+  <string name="settings_title">Preferenze</string>
+
+  <!-- Sync Preferences -->
+  <string name="settings_screen_always_on">Schermo sempre acceso</string>
+  <string name="settings_flight_mode">Ricordami la modalità aereo</string>
+</resources>

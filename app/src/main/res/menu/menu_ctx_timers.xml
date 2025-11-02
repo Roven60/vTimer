@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <item
+        android:id="@+id/timers_edit"
+        android:title="@string/timers_ctx_edit"/>
+  <item
+        android:id="@+id/timers_duplicate"
+        android:title="@string/timers_ctx_duplicate"/>
+  <item
+        android:id="@+id/timers_delete"
+        android:title="@string/timers_ctx_delete"/>
+
+</menu>

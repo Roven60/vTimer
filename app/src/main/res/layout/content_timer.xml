@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto"
+      xmlns:tools="http://schemas.android.com/tools"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:orientation="vertical"
+      android:paddingLeft="@dimen/half_horizontal_margin"
+      android:paddingRight="@dimen/half_horizontal_margin"
+      app:layout_behavior="@string/appbar_scrolling_view_behavior"
+      tools:context="it.vware.vtimer.TimerActivity"
+      tools:showIn="@layout/activity_timer">
+
+  <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="1dp"
+        android:background="@color/colorPrimaryDark"
+        android:orientation="horizontal">
+
+    <TextView
+          android:id="@+id/timer_tvName"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_alignParentStart="true"
+          android:layout_alignParentTop="true"
+          android:layout_marginStart="@dimen/half_horizontal_margin"
+          android:layout_toStartOf="@id/timer_tvTotalTime"
+          android:hint="@string/timer_nameLabel"
+          android:singleLine="true"
+          android:textAppearance="?android:attr/textAppearanceLarge"
+          android:textColor="@android:color/white" />
+
+    <TextView
+          android:id="@+id/timer_tvTotalTime"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_alignParentTop="true"
+          android:layout_alignParentEnd="true"
+          android:layout_marginEnd="@dimen/half_horizontal_margin"
+          android:text="@string/app_timeSample"
+          android:textAppearance="?android:attr/textAppearanceLarge"
+          android:textColor="@android:color/white" />
+
+  </RelativeLayout>
+
+
+  <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/half_horizontal_margin"
+        android:layout_marginEnd="@dimen/half_horizontal_margin"
+        android:layout_marginBottom="@dimen/half_vertical_margin"
+        android:layout_weight="99">
+
+    <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical">
+
+
+      <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginEnd="@dimen/activity_horizontal_margin"
+              android:layout_weight="1"
+              android:contentDescription="@string/timer_optMode"
+              android:text="@string/timer_optMode"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <androidx.appcompat.widget.SwitchCompat
+              android:id="@+id/timer_swEnhanced"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_weight="1" />
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llT0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:background="@color/colorAccent"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_T0Label"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvT0Time"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:background="@color/colorAccent"
+              android:gravity="center_vertical|end"
+              android:text="@string/app_timeSample"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llT1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_T1Label"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvT1Time"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:text="@string/app_timeSample"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llT1Sound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorAccent"
+            android:contentDescription="@string/timer_T1Description"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_T1Sound"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvT1Sound"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:singleLine="true"
+              android:text="@string/main_no_suitable_music"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llT2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorAccent"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_T2Label"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvT2Time"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:text="@string/app_timeSample"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorPrimary" />
+
+      <LinearLayout
+            android:id="@+id/timer_llL1Loops"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/half_vertical_margin"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_L1Label"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvL1Loops"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:text="@string/app_numSample"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llL1Sound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/half_vertical_margin"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:contentDescription="@string/timer_L1Description"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_L1Sound"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvL1Sound"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:singleLine="true"
+              android:text="@string/main_no_suitable_music"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorPrimary" />
+
+      <LinearLayout
+            android:id="@+id/timer_llL2Loops"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/half_vertical_margin"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_L2Label"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvL2Loops"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:text="@string/app_numSample"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llL2Sound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/half_vertical_margin"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:contentDescription="@string/timer_L2Description"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_L2Sound"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvL2Sound"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:singleLine="true"
+              android:text="@string/main_no_suitable_music"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorPrimary" />
+
+      <LinearLayout
+            android:id="@+id/timer_llL2Pause"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:background="@color/colorAccent"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_L2Pause"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvL2Pause"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:background="@color/colorAccent"
+              android:gravity="center_vertical|end"
+              android:text="@string/app_timeSample"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <LinearLayout
+            android:id="@+id/timer_llEndSound"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <TextView
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|start"
+              android:text="@string/timer_EndSound"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+
+        <TextView
+              android:id="@+id/timer_tvEndSound"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:gravity="center_vertical|end"
+              android:singleLine="true"
+              android:text="@string/main_no_suitable_music"
+              android:textAppearance="?android:attr/textAppearanceLarge" />
+      </LinearLayout>
+
+      <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?attr/colorPrimary" />
+
+      <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal">
+
+          <TextView
+                android:id="@+id/timer_tvMusicLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/half_horizontal_margin"
+                android:text="@string/timer_playlist_label"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+          <TextView
+                android:id="@+id/timer_tvMusic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_weight="8"
+                android:contentDescription="@string/timer_playlist_label"
+                android:singleLine="true"
+                android:text="@string/main_no_suitable_music"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+          <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical">
+
+            <TextView
+                  android:id="@+id/timer_tvShuffleLabel"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="@string/timer_shuffle_label" />
+
+            <CheckBox
+                  android:id="@+id/timer_cbShuffle"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:gravity="center" />
+          </LinearLayout>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+              android:id="@+id/timer_llMusicChange"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal">
+
+          <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/timer_MBreak" />
+
+          <RadioGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+            <RadioButton
+                  android:id="@+id/timer_rbMCR"
+                  android:layout_width="wrap_content"
+                  android:layout_height="match_parent"
+                  android:gravity="center_vertical"
+                  android:text="@string/timer_MChange2" />
+
+            <RadioButton
+                  android:id="@+id/timer_rbMCC"
+                  android:layout_width="wrap_content"
+                  android:layout_height="match_parent"
+                  android:gravity="center_vertical"
+                  android:text="@string/timer_MChange3" />
+
+            <RadioButton
+                  android:id="@+id/timer_rbMCI"
+                  android:layout_width="wrap_content"
+                  android:layout_height="match_parent"
+                  android:gravity="center_vertical"
+                  android:text="@string/timer_MBChange0" />
+          </RadioGroup>
+        </LinearLayout>
+
+        <LinearLayout
+              android:id="@+id/timer_llFading"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal">
+
+          <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|start"
+                android:text="@string/timer_Fading"
+                android:textAppearance="?android:attr/textAppearanceLarge" />
+
+          <TextView
+                android:id="@+id/timer_tvFading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|end"
+                android:text="0"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:textSize="20sp"
+              tools:ignore="HardcodedText" />
+        </LinearLayout>
+      </LinearLayout>
+
+
+    </LinearLayout>
+
+  </ScrollView>
+
+</LinearLayout>

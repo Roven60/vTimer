@@ -1,0 +1,131 @@
+<resources>
+  <string name="app_name" translatable="false">vTimer</string>
+  <string name="app_timeSample" translatable="false">88:88:88</string>
+  <string name="app_numSample" translatable="false">88</string>
+  <string name="app_memoryReadAsk_title">Music playlist</string>
+  <string name="app_memoryReadAsk_text">To manage music playlists\nwe need the permission\nto access memory</string>
+  <string name="app_memoryReadDenied_title">Functionality limited</string>
+  <string name="app_memoryReadDenied_text">You will not be able to use music</string>
+  <string name="app_memoryRead_granted">Permission granted</string>
+  <string name="app_minLabel">Min</string>
+  <string name="app_minDescription">Minutes value</string>
+  <string name="app_secLabel">Sec</string>
+  <string name="app_secDescription">Seconds value</string>
+  <string name="app_duration_min_sec">Duration (min:sec)</string>
+  <string name="app_title">Title</string>
+  <string name="app_music">Music</string>
+  <string name="app_sound">Sounds</string>
+  <string name="app_notification">Timer "%s" running</string>
+
+  <!-- ======== -->
+  <!--   MAIN   -->
+  <!-- ======== -->
+  <string name="main_T0Label">Wait time</string>
+  <string name="main_T1Label">Base time</string>
+  <string name="main_T2Label">Base time B</string>
+  <string name="main_L1Label">Repetitions</string>
+  <string name="main_L2Label">Cycles</string>
+  <string name="main_L2PauseLabel">Cycle\'s pause</string>
+  <string name="main_TToEnd">Remaining</string>
+  <string name="main_mci">Music change on item end</string>
+  <string name="main_mcr">Music change on repetitions</string>
+  <string name="main_mcl">Music change on loops</string>
+  <string name="main_foundItems">music items</string>
+  <string name="main_foundItemsLongEnough">music items long enough</string>
+  <string name="main_soundError">Sound error: %1$s</string>
+  <string name="main_musicError">Music error: %1$s</string>
+  <string name="main_soundVolume">Sound volume</string>
+  <string name="main_musicVolume">Music volume</string>
+  <string name="main_no_music_items">No items found</string>
+  <string name="main_no_suitable_music">No suitable music track</string>
+  <string name="main_startDialog_title">Start requested</string>
+  <string name="main_startDialog_message">
+    Before starting the sequence\n
+    set flight mode\n
+    not to be disturbed</string>
+  <string name="main_stopDialog_title">Stop requested</string>
+  <string name="main_stopDialog_message">Stop current sequence?</string>
+  <string name="main_sequenceEnd">Sequence terminated</string>
+
+  <string name="main_button_play">Play</string>
+  <string name="main_media_error">MediaPlayer Error\nReport to developer\n\n</string>
+
+  <string name="main_menu_chooser">Sequences list</string>
+  <string name="main_menu_edit">Edit</string>
+  <string name="main_menu_about">About</string>
+  <string name="main_menu_settings">Settings</string>
+  <string name="main_menu_show_log">Log</string>
+
+
+  <!-- ========== -->
+  <!--   TIMERS   -->
+  <!-- ========== -->
+  <string name="timers_activityTitle">Sequences</string>
+  <string name="timers_sample1Name">Quadriceps strengthening 3 steps</string>
+  <string name="timers_sample2Name">Quadriceps strengthening 4 steps</string>
+  <string name="timers_sample3Name">Reiki 21 minutes</string>
+  <string name="timers_noSequence">No sequence defined yet</string>
+  <string name="timers_menu_add">New sequence</string>
+  <string name="timers_menu_playlist">Playlist Manager</string>
+  <string name="timers_ctx_edit">Edit</string>
+  <string name="timers_ctx_duplicate">Copy</string>
+  <string name="timers_ctx_delete">Delete</string>
+  <string name="timers_deleteText">Delete sequence?</string>
+
+  <!-- ========= -->
+  <!--   TIMER   -->
+  <!-- ========= -->
+  <string name="timer_activityTitle">Sequence</string>
+  <string name="timer_nameLabel">Name:</string>
+  <string name="timer_playlist_label">Playlist:</string>
+  <string name="timer_shuffle_label">Shuffle</string>
+  <string name="timer_optMode">Enhanced settings</string>
+  <string name="timer_T0Label">Wait time</string>
+  <string name="timer_T1Label">Base time</string>
+  <string name="timer_T1Description">Inter time sound</string>
+  <string name="timer_T1Sound">Sound</string>
+  <string name="timer_T2Label">Base time B</string>
+  <string name="timer_L1Label">Repetitions</string>
+  <string name="timer_L1Sound">Sound</string>
+  <string name="timer_L1Description">Repetition sound</string>
+  <string name="timer_L2Label">Cycles</string>
+  <string name="timer_L2Sound">Sound</string>
+  <string name="timer_L2Description">Cycle sound</string>
+  <string name="timer_L2Pause">Pause every cycle</string>
+  <string name="timer_EndSound">End sound</string>
+  <string name="timer_MBreak">Change at:</string>
+  <string name="timer_MBChange0">item</string>
+  <string name="timer_MChange2">repet.</string>
+  <string name="timer_MChange3">cycle</string>
+  <string name="timer_Fading">Fading time (seconds)</string>
+  <string name="timer_Fading_too_long">Fading time must be less than base time!</string>
+
+  <string name="timer_menu_save">Save</string>
+  <string name="timer_noNameAlert">Name not set</string>
+  <string name="timer_duplicateAlert">Name already exist</string>
+  <string name="timer_t1Zero">Base time can\'t be zero</string>
+  <string name="timer_notUpdated">Error: sequence not update</string>
+  <string name="timer_ask4exit_title">Something has been changed</string>
+  <string name="timer_ask4exit_text">Exit without saving?</string>
+
+  <!-- ============ -->
+  <!--   SETTINGS   -->
+  <!-- ============ -->
+  <string name="settings_activity_title">SettingsActivity</string>
+
+  <!-- Preference Titles -->
+  <string name="settings_title">Preferences</string>
+
+  <!-- Sync Preferences -->
+  <string name="settings_screen_always_on">Keep screen always on</string>
+  <string name="settings_flight_mode">Remember to use flight mode</string>
+
+
+
+  <!-- ======= -->
+  <!--   LOG   -->
+  <!-- ======= -->
+
+  <string name="log_copied">Text copied into clipboard</string>
+
+</resources>
