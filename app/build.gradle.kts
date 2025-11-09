@@ -10,8 +10,8 @@ android {
         applicationId = "it.vware.vtimer"
         minSdk = 29
         targetSdk = 36
-        versionCode = 309
-        versionName = "3.9"
+        versionCode = 310
+        versionName = "3.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
