@@ -12,7 +12,6 @@ import java.util.List;
 import it.vware.vtimer.item.TimerItem;
 
 class SQLiteHelper extends SQLiteOpenHelper {
-  private final String TAG = SQLiteHelper.class.getSimpleName();
 
   // database version
   private static final int database_VERSION = 4;
@@ -172,23 +171,6 @@ class SQLiteHelper extends SQLiteOpenHelper {
     Cursor cursor = db.query(timer_TABLE, timer_COLUMNS,
         timer_NAME + "=?", new String[]{timerName},
         null, null, null, null);
-    if (cursor == null)
-      return null;
-    if (!cursor.moveToFirst())
-      return null;
-    TimerItem timerItem = timerFromCursor(cursor);
-    cursor.close();
-    return timerItem;
-  }
-
-  TimerItem timerRead(int timerNum) {
-    SQLiteDatabase db = this.getReadableDatabase();
-    //--- Read timerItem
-    Cursor cursor = db.query(timer_TABLE, timer_COLUMNS,
-        "CAST(" + timer_ID + " as TEXT) = ?", new String[]{"" + timerNum},
-        null, null, null, null);
-    if (cursor == null)
-      return null;
     if (!cursor.moveToFirst())
       return null;
     TimerItem timerItem = timerFromCursor(cursor);
@@ -203,8 +185,6 @@ class SQLiteHelper extends SQLiteOpenHelper {
     Cursor cursor = db.query(timer_TABLE, timer_COLUMNS,
         null, null, null, null,
         timer_NAME);
-    if (cursor == null)
-      return null;
     if (!cursor.moveToFirst()) {
       return null;
     }
@@ -223,8 +203,6 @@ class SQLiteHelper extends SQLiteOpenHelper {
 
   int timerGetNewId(SQLiteDatabase db) {
     Cursor cursor = db.rawQuery("SELECT MAX(" + timer_ID + ") FROM " + timer_TABLE, new String[]{});
-    if (cursor == null)
-      return 0;
     if (!cursor.moveToFirst()) {
       cursor.close();
       return 0;
@@ -234,9 +212,9 @@ class SQLiteHelper extends SQLiteOpenHelper {
     return newId;
   }
 
-  long timerInsert(TimerItem timerItem) {
+  void timerInsert(TimerItem timerItem) {
     SQLiteDatabase db = this.getWritableDatabase();
-    return timerInsert(db, timerItem);
+    timerInsert(db, timerItem);
   }
 
   ContentValues timerItem2ContentValues(TimerItem timerItem) {
@@ -264,38 +242,37 @@ class SQLiteHelper extends SQLiteOpenHelper {
     return values;
   }
 
-  long timerInsert(SQLiteDatabase db, TimerItem timerItem) {
-    long result;
+  void timerInsert(SQLiteDatabase db, TimerItem timerItem) {
+    //long result;  insert result not checked
     int newId = timerGetNewId(db);  //useless?
     timerItem.setId(newId);       //useless?
     ContentValues values = timerItem2ContentValues(timerItem);
-    result = db.insert(timer_TABLE, null, values);  // insert timerItem
-    return result;
+    //result =
+    db.insert(timer_TABLE, null, values);  // insert timerItem
   }
 
   long timerUpdate(TimerItem timerItem) {
     int timerId = timerItem.getId();
     SQLiteDatabase db = this.getWritableDatabase();
     ContentValues values = timerItem2ContentValues(timerItem, timerId);
-    long result = db.update(timer_TABLE, values,
+    return db.update(timer_TABLE, values,
         "CAST(" + timer_ID + " as TEXT) = ?", new String[]{"" + timerId});
-    return result;
   }
 
-  long timerDelete(String timerName) {
+  void timerDelete(String timerName) {
     TimerItem timerItem = timerRead(timerName);
     if (timerItem == null) {
-      return 0;
+      return;
     }
-    return timerDelete(timerItem.getId());
+    timerDelete(timerItem.getId());
   }
 
-  long timerDelete(int timerId) {
+  void timerDelete(int timerId) {
     SQLiteDatabase db = this.getWritableDatabase();
-    long result;
-    result = db.delete(timer_TABLE, timer_ID + " = ?", new String[]{"" + timerId});
+    //long result; delete result not checked
+    //result =
+    db.delete(timer_TABLE, timer_ID + " = ?", new String[]{"" + timerId});
     //db.close();
-    return result;
   }
 
 }

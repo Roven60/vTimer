@@ -3,7 +3,6 @@ package it.vware.vtimer;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
 import android.view.Menu;
@@ -40,7 +39,6 @@ public class LogActivity extends AppCompatActivity {
   }
 
   public boolean onOptionsItemSelected(MenuItem item) {
-    Intent intent;
     if (item.getItemId() == R.id.log_menu_copy) {
       ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
       ClipData clip = ClipData.newPlainText("LaBeL", MainActivity.getLog());

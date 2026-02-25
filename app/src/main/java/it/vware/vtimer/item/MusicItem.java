@@ -1,16 +1,13 @@
 package it.vware.vtimer.item;
 
+import androidx.annotation.NonNull;
+
 import java.io.Serializable;
 
 /*
  * All String variables are returned valorized or empty, never null
  */
 public class MusicItem implements Serializable {
-  public static final String LOAD_BY = "LOAD_BY";
-  public static final String TITLE = "TITLE";
-  public static final String ARTIST = "ARTIST";
-  public static final String DURATION = "DURATION";
-  public static final String FOLDER = "FOLDER";
 
   private int mediaId = 0;
   private long duration = 0;
@@ -18,10 +15,6 @@ public class MusicItem implements Serializable {
   private String artist = "";
   private String data = "";
   private boolean selected = false;
-
-  public int getMediaId() {
-    return mediaId;
-  }
 
   public void setMediaId(int musicId) {
     this.mediaId = musicId;
@@ -59,6 +52,7 @@ public class MusicItem implements Serializable {
 
   public void setSelected(boolean selected) { this.selected = selected; }
 
+  @NonNull
   @Override
   public String toString() {
     return "Music [mediaId=" + mediaId

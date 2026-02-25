@@ -47,7 +47,6 @@ import it.vware.vtimer.lib.Permission;
 
 public class MainActivity extends AppCompatActivity {
 
-  private static final String WORKTI = "WORKTI";
   private static final int STATE_WAIT = 0;
   private static final int STATE_TIMING = 1;
   private static final int STATE_PAUSE = 2;
@@ -70,9 +69,10 @@ public class MainActivity extends AppCompatActivity {
   private Menu mainMenu;
   private ImageView ivBkgrnd, ivSplash;
   private TextView tvActiveTimer, tvT1Label, tvT1Value, tvL1Value, tvL2Value, tvTimeToEnd, tvMusicPlaying;
-  private boolean setting_screenOn,setting_flightMode;
+  private boolean setting_screenOn, setting_flightMode;
+  private static boolean splashRemove = true;
 
-  private final Handler updateGuiRunnableHandler = new Handler();
+  private final Handler myHandler = new Handler();
   private static Timer myTimer;
 
   private static String logData = "";
@@ -107,7 +107,7 @@ public class MainActivity extends AppCompatActivity {
       myTimer.schedule(new TimerTask() {
         @Override
         public void run() {
-          updateGuiRunnableHandler.post(updateGuiRunnable);
+          myHandler.post(updateGuiRunnable);
         }
       }, 0, 500);
     }
@@ -164,6 +164,7 @@ public class MainActivity extends AppCompatActivity {
     startForegroundService(intent);
     bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE);
   }
+
 
   private void updateGUI() {
     if (mainMenu != null) {
@@ -475,6 +476,19 @@ public class MainActivity extends AppCompatActivity {
     });
   }
 
+  final Runnable splashRemoverRunnable = new Runnable() {
+    public void run() {
+      //myTimer.cancel();
+      if (splashRemove) {
+        splashRemove = false;
+        Intent intent;
+        intent = new Intent(mainContext, TimersActivity.class);
+        activityResultLauncher.launch(intent);
+      }
+    }
+  };
+
+
   //------------------------------------------------------
   // --- METHODS OVERRIDES
   //------------------------------------------------------
@@ -510,6 +524,15 @@ public class MainActivity extends AppCompatActivity {
     SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
     setting_screenOn = sharedPreferences.getBoolean("ScreenOn", false);
     setting_flightMode = sharedPreferences.getBoolean("FlightMode", true);
+    if (splashRemove) {
+      myTimer = new Timer();
+      myTimer.schedule(new TimerTask() {
+        @Override
+        public void run() {
+          myHandler.post(splashRemoverRunnable);
+        }
+      }, 2000);
+    }
     updateGUI();
   }
 
@@ -531,14 +554,6 @@ public class MainActivity extends AppCompatActivity {
     super.onCreate(savedInstanceState);
     initGUI();
   }
-
-/*
-  @Override
-  public void onSaveInstanceState(Bundle savedInstanceState) {
-    savedInstanceState.putSerializable(WORKTI, workTI);
-    super.onSaveInstanceState(savedInstanceState);
-  }
-*/
 
   @Override
   protected void onPause() {
@@ -565,7 +580,7 @@ public class MainActivity extends AppCompatActivity {
   public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     if (requestCode == VApp.PERMISSION_REQUEST_EXTERNAL_STORAGE) {
-      Permission.onMemoryReadPermissionsResult(mainContext, requestCode, grantResults);
+      Permission.onMemoryReadPermissionsResult(mainContext, grantResults);
     }
   }
 
@@ -622,6 +637,7 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   public boolean onOptionsItemSelected(MenuItem item) {
+    splashRemove = false;
     Intent intent;
     if (item.getItemId() == R.id.main_menu_chooser) {
       intent = new Intent(mainContext, TimersActivity.class);

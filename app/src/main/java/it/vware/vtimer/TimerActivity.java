@@ -1,6 +1,7 @@
 package it.vware.vtimer;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -20,22 +21,23 @@ import android.widget.RadioButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.io.Serializable;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.appcompat.widget.Toolbar;
+
 import it.vware.vlibplaylist.PlaylistsActivity;
 import it.vware.vtimer.item.TimerItem;
 import it.vware.vtimer.lib.Media;
 import it.vware.vtimer.lib.Permission;
 
 public class TimerActivity extends AppCompatActivity {
-
-  private final int I_PLAYLISTS = 90;
 
   //--- Layout Widgets
   TextView tvTotalTime, tvName;
@@ -55,7 +57,7 @@ public class TimerActivity extends AppCompatActivity {
   Context myContext;
   //--- Other local variables
   final SQLiteHelper db = new SQLiteHelper(this);
-  AtomicBoolean somethingChanged = new AtomicBoolean(Boolean.FALSE);
+  final AtomicBoolean somethingChanged = new AtomicBoolean(Boolean.FALSE);
   Boolean showOptAll = false;
   int totalTime;
 
@@ -97,7 +99,7 @@ public class TimerActivity extends AppCompatActivity {
 
   private final CompoundButton.OnCheckedChangeListener radioButtonListener = new CompoundButton.OnCheckedChangeListener() {
     @Override
-    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+    public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
       if (isChecked) {
         if (buttonView.getId() == R.id.timer_rbMCR) {
           if (timerItem.getMusicChange() != TimerItem.CHANGE_ON_REPETITION) {
@@ -119,29 +121,111 @@ public class TimerActivity extends AppCompatActivity {
     }
   };
 
+  // Launcher for sound T1 selection
+  private final ActivityResultLauncher<Intent> soundT1PickerLauncher = registerForActivityResult(
+      new ActivityResultContracts.StartActivityForResult(),
+      result -> {
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+          return;
+        }
+        Uri soundUri = result.getData().getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        String soundUriString = (soundUri != null) ? soundUri.toString() : "";
+        if (!soundUriString.equals(timerItem.getT1Sound())) {
+          somethingChanged.set(true);
+          timerItem.setT1Sound(soundUriString);
+        }
+      }
+  );
+
+  // Launcher for sound L1 selection
+  private final ActivityResultLauncher<Intent> soundL1PickerLauncher = registerForActivityResult(
+      new ActivityResultContracts.StartActivityForResult(),
+      result -> {
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+          return;
+        }
+        Uri soundUri = result.getData().getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        String soundUriString = (soundUri != null) ? soundUri.toString() : "";
+        if (!soundUriString.equals(timerItem.getL1Sound())) {
+          somethingChanged.set(true);
+          timerItem.setL1Sound(soundUriString);
+        }
+      }
+  );
+
+  // Launcher for sound L2 selection
+  private final ActivityResultLauncher<Intent> soundL2PickerLauncher = registerForActivityResult(
+      new ActivityResultContracts.StartActivityForResult(),
+      result -> {
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+          return;
+        }
+        Uri soundUri = result.getData().getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        String soundUriString = (soundUri != null) ? soundUri.toString() : "";
+        if (!soundUriString.equals(timerItem.getL2Sound())) {
+          somethingChanged.set(true);
+          timerItem.setL2Sound(soundUriString);
+        }
+      }
+  );
+
+  // Launcher for sound End selection
+  private final ActivityResultLauncher<Intent> soundEndPickerLauncher = registerForActivityResult(
+      new ActivityResultContracts.StartActivityForResult(),
+      result -> {
+        if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null) {
+          return;
+        }
+        Uri soundUri = result.getData().getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        String soundUriString = (soundUri != null) ? soundUri.toString() : "";
+        if (!soundUriString.equals(timerItem.getEndSound())) {
+          somethingChanged.set(true);
+          timerItem.setEndSound(soundUriString);
+        }
+      }
+  );
+
   private void soundPicker(TimerItem timerItem, int fieldId) {
     Intent intent = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER);
-    intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALL);
+    intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION);
+    intent.putExtra("fieldId", fieldId);
     switch (fieldId) {
       case TimerItem.SOUND_T1:
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.timer_T1Label));
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(timerItem.getT1Sound()));
+        soundT1PickerLauncher.launch(intent);
         break;
       case TimerItem.SOUND_L1:
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.timer_L1Label));
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(timerItem.getL1Sound()));
+        soundL1PickerLauncher.launch(intent);
         break;
       case TimerItem.SOUND_L2:
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.timer_L2Label));
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(timerItem.getL2Sound()));
+        soundL2PickerLauncher.launch(intent);
         break;
       case TimerItem.SOUND_END:
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.timer_EndSound));
         intent.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(timerItem.getEndSound()));
+        soundEndPickerLauncher.launch(intent);
         break;
     }
-    startActivityForResult(intent, fieldId);
   }
+
+  // Launcher for playlist selection
+  private final ActivityResultLauncher<Intent> playlistLauncher = registerForActivityResult(
+      new ActivityResultContracts.StartActivityForResult(),
+      result -> {
+        if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+          int playlistId = result.getData().getIntExtra(TimerItem.PLAYLIST_ID, TimerItem.PLAYLIST_NONE);
+          if (playlistId != timerItem.getPlayListId()) {
+            somethingChanged.set(true);
+            timerItem.setPlayListId(playlistId);
+            paintIt(); // Aggiorna la UI dopo la modifica
+          }
+        }
+      });
 
   private final View.OnClickListener playlistListener = new View.OnClickListener() {
     @Override
@@ -149,7 +233,7 @@ public class TimerActivity extends AppCompatActivity {
       if (myContext.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
         Intent intent = new Intent(myContext, PlaylistsActivity.class);
         intent.putExtra(TimerItem.PLAYLIST_ID, Integer.valueOf(timerItem.getPlayListId()));
-        startActivityForResult(intent, I_PLAYLISTS);
+        playlistLauncher.launch(intent);
       } else {
         AlertDialog.Builder builder = new AlertDialog.Builder(myContext);
         builder.setTitle(R.string.app_memoryReadAsk_title);
@@ -245,24 +329,17 @@ public class TimerActivity extends AppCompatActivity {
           .setTitle(R.string.timer_ask4exit_title)
           .setMessage(R.string.timer_ask4exit_text)
           .setIcon(android.R.drawable.ic_dialog_alert)
-          .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> TimerActivity.super.onBackPressed())
+          .setPositiveButton(android.R.string.yes, (dialog, whichButton) -> finish())
           .setNegativeButton(android.R.string.no, null)
           .show();
     } else {
-      super.onBackPressed();
+      finish();
     }
   }
 
   //------------------------------------------------------
   // --- METHODS OVERRIDES
   //------------------------------------------------------
-
-  @Override
-  public void onBackPressed() {
-    test4somethingChanged();
-    super.onBackPressed();
-  }
-
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -349,6 +426,13 @@ public class TimerActivity extends AppCompatActivity {
     receivedTimerItem = new TimerItem(timerItem);
     showOptAll = timerItem.getT0Sec() > 0 || timerItem.getT2Sec() > 0 || timerItem.getL2Pause() > 0;
     swEnhanced.setChecked(showOptAll);
+    //--- onBackPressed() ---//
+    getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+      @Override
+      public void handleOnBackPressed() {
+        test4somethingChanged();
+      }
+    });
   }
 
   @Override
@@ -421,64 +505,11 @@ public class TimerActivity extends AppCompatActivity {
   //------------------------------------------------------
   //--- EVENTS HANDLERS
   //------------------------------------------------------
-
-  @Override
-  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-    super.onActivityResult(requestCode, resultCode, data);
-    if (resultCode != RESULT_OK || data == null)
-      return;
-    if (requestCode == I_PLAYLISTS) {
-      Serializable genObj = data.getSerializableExtra(TimerItem.PLAYLIST_ID);
-      if (genObj == null)
-        return;
-      int newPlaylistId = (Integer) genObj;
-      if (newPlaylistId != timerItem.getPlayListId()) {
-        somethingChanged.set(true);
-        timerItem.setPlayListId(newPlaylistId);
-        //paintIt();
-      }
-    } else {
-      String soundUriString;
-      Uri soundUri = data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
-      if (soundUri == null) {
-        soundUri = Uri.parse("");
-      }
-      soundUriString = soundUri.toString();
-      switch (requestCode) {
-        case TimerItem.SOUND_T1:
-          if (!soundUriString.equals(timerItem.getT1Sound())) {
-            somethingChanged.set(true);
-            timerItem.setT1Sound(soundUriString);
-          }
-          break;
-        case TimerItem.SOUND_L1:
-          if (!soundUriString.equals(timerItem.getL1Sound())) {
-            somethingChanged.set(true);
-            timerItem.setL1Sound(soundUriString);
-          }
-          break;
-        case TimerItem.SOUND_L2:
-          if (!soundUriString.equals(timerItem.getL2Sound())) {
-            somethingChanged.set(true);
-            timerItem.setL2Sound(soundUriString);
-          }
-          break;
-        case TimerItem.SOUND_END:
-          if (!soundUriString.equals(timerItem.getEndSound())) {
-            somethingChanged.set(true);
-            timerItem.setEndSound(soundUriString);
-          }
-          break;
-      }
-    }
-    // now OnResume plays paintIt()
-  }
-
   @Override
   public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     if (requestCode == VApp.PERMISSION_REQUEST_EXTERNAL_STORAGE) {
-      Permission.onMemoryReadPermissionsResult(myContext, requestCode, grantResults);
+      Permission.onMemoryReadPermissionsResult(myContext, grantResults);
     }
   }
 

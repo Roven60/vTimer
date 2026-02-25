@@ -37,17 +37,15 @@ public class File {
     return result.toString();
   }
 
-/*
-  public static File[] getFolders(String pathname) {
-    File myDirectory = new File(pathname);
-    return myDirectory.listFiles(new FileFilter() {
-      @Override
-      public boolean accept(File pathname1) {
-        return pathname1.isDirectory();
-      }
-    });
-  }
-*/
+//  public static File[] getFolders(String pathname) {
+//    File myDirectory = new File(pathname);
+//    return myDirectory.listFiles(new FileFilter() {
+//      @Override
+//      public boolean accept(File pathname1) {
+//        return pathname1.isDirectory();
+//      }
+//    });
+//  }
 
 
 }

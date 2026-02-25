@@ -14,6 +14,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
+
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,8 +24,6 @@ import it.vware.vtimer.item.TimerItem;
 
 public class TimersActivity extends AppCompatActivity {
   //private final String TAG = TimersActivity.class.getSimpleName();
-
-  private final int SA4R_TIMER = 10;
 
   String selectedTimer = null;
   final SQLiteHelper db = new SQLiteHelper(this);
@@ -52,13 +51,6 @@ public class TimersActivity extends AppCompatActivity {
     }
     final ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listRows);
     lvList.setAdapter(adapter);
-  }
-
-  @Override
-  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-    if (data != null && data.hasExtra(TimerItem.TIMER_ITEM))
-      data.removeExtra(TimerItem.TIMER_ITEM);
-    super.onActivityResult(requestCode, resultCode, data);
   }
 
   @Override
@@ -107,7 +99,7 @@ public class TimersActivity extends AppCompatActivity {
       int timerNewId = db.timerGetNewId();
       intent = new Intent(myContext, TimerActivity.class);
       intent.putExtra(TimerItem.TIMER_ITEM, new TimerItem(timerNewId));
-      startActivityForResult(intent, SA4R_TIMER);
+      startActivity(intent);
     } else if (item.getItemId() == R.id.timers_menu_playlist) {
       intent = new Intent(myContext, PlaylistsActivity.class);
       startActivity(intent);
@@ -131,12 +123,12 @@ public class TimersActivity extends AppCompatActivity {
     if (item.getItemId() == R.id.timers_edit) {
       intent = new Intent(myContext, TimerActivity.class);
       intent.putExtra(TimerItem.TIMER_ITEM, dbTimer);
-      startActivityForResult(intent, SA4R_TIMER);
+      startActivity(intent);
     } else if (item.getItemId() == R.id.timers_duplicate) {
       dbTimer.setName("");
       intent = new Intent(myContext, TimerActivity.class);
       intent.putExtra(TimerItem.TIMER_ITEM, dbTimer);
-      startActivityForResult(intent, SA4R_TIMER);
+      startActivity(intent);
     } else if (item.getItemId() == R.id.timers_delete) {
       new AlertDialog.Builder(myContext)
           .setTitle(R.string.timers_deleteText)

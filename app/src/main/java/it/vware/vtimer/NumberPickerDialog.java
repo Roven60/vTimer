@@ -19,7 +19,7 @@ public class NumberPickerDialog extends Dialog implements View.OnClickListener {
 
   final int NUMBER_MAX = 180;
 
-  Context myContext;
+  final Context myContext;
   TextView textView;
   NumberPicker npNumber;
   Button bCancel, bOk;

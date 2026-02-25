@@ -24,10 +24,7 @@ public class HtmlActivity extends AppCompatActivity {
       actionBar.setDisplayShowHomeEnabled(true);
     }
     usrLanguage = Locale.getDefault().getLanguage();  //it
-    if (usrLanguage==null)
-      usrLanguage = "";
-    else
-      usrLanguage = usrLanguage.toUpperCase();
+    usrLanguage = usrLanguage.toUpperCase();
     WebView myWebView = findViewById(R.id.webview);
     Bundle extras = getIntent().getExtras();
     String sUrl = null;

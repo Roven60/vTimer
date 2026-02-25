@@ -1,19 +1,11 @@
 package it.vware.vtimer.lib;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.database.Cursor;
-import android.media.AudioAttributes;
-import android.media.MediaPlayer;
-import android.net.Uri;
-import android.os.PowerManager;
 import android.provider.MediaStore;
-import android.widget.Toast;
 
 import java.util.ArrayList;
 
-import it.vware.vtimer.R;
-import it.vware.vtimer.MainActivity;
 import it.vware.vtimer.item.MusicItem;
 
 //-----------------------------------------------------------------------
@@ -22,7 +14,6 @@ import it.vware.vtimer.item.MusicItem;
 
 @SuppressWarnings("deprecation")
 public class Media {
-  private static final String TAG = Media.class.getSimpleName();
 
   private final static String[] playlistProjection = {
       MediaStore.Audio.Playlists._ID,
@@ -84,66 +75,4 @@ public class Media {
     return trackList;
   }
 
-//-----------------------------------------------------------------------
-//--- MEDIAPLAYER MANAGEMENT
-//-----------------------------------------------------------------------
-
-  @SuppressLint("NewApi")
-  public static MediaPlayer getMusicMediaPlayer(Context myContext, String dataSource) {
-    MediaPlayer mediaPlayer = new MediaPlayer();
-    mediaPlayer.setAudioAttributes(
-        new AudioAttributes
-            .Builder()
-            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-            .build());
-    mediaPlayer.setLooping(false);
-    mediaPlayer.setWakeMode(myContext, PowerManager.PARTIAL_WAKE_LOCK);
-    mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-      @Override
-      public void onCompletion(MediaPlayer mp) {
-        MainActivity.writeLog(TAG, "Media: musicMediaPlayer error track completed!");
-      }
-    });
-    try {
-      mediaPlayer.setDataSource(dataSource); //Deprecated
-    } catch (Exception e) {
-      MainActivity.writeLog(TAG, "Media:" + e.getMessage());
-      String msg = R.string.main_media_error + e.getMessage();
-      Toast.makeText(myContext, msg, Toast.LENGTH_SHORT).show();
-    }
-    //myContext.grantUriPermission(this.getPackageName(), tpi.getMusicItem().getUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION);
-    //mpMusic.setDataSource(myContext, tpi.getMusicItem().getUri());
-    mediaPlayer.prepareAsync();
-    return mediaPlayer;
-  }
-
-  public static MediaPlayer mediaPlayerSetUp(Context myContext, Uri soundUri) {
-    MediaPlayer mediaPlayer = MediaPlayer.create(myContext, soundUri);
-    mediaPlayer.setLooping(false);
-    mediaPlayer.setWakeMode(myContext, PowerManager.PARTIAL_WAKE_LOCK);
-    return mediaPlayer;
-  }
-
-  public static MediaPlayer mediaPlayerSetUp(Context myContext, int soundId) {
-    MediaPlayer mediaPlayer = MediaPlayer.create(myContext, soundId);
-    mediaPlayer.setLooping(false);
-    mediaPlayer.setWakeMode(myContext, PowerManager.PARTIAL_WAKE_LOCK);
-    return mediaPlayer;
-  }
-
-  public static void mediaPlayserStop(MediaPlayer mp) {
-    if (mp == null)
-      return;
-    final MediaPlayer mpMusic = mp;
-    Thread thread1 = new Thread(() -> {
-      try {
-        while (mpMusic.isPlaying()) {
-          mpMusic.stop();
-        }
-      } catch (Exception ignored) {
-      }
-      mpMusic.release();
-    });
-    thread1.start();
-  }
 }
